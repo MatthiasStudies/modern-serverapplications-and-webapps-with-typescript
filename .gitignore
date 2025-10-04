@@ -1,6 +1,7 @@
 # https://git-scm.com/docs/gitignore#_pattern_format
 
-.postgres
+.extras/compose/postgres/data
+.extras/compose/postgres/run
 .vscode
 
 # compiled output
