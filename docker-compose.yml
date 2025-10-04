@@ -1,0 +1,39 @@
+# Adjusted, simpler file without SSL from .extras/compose/postgres/compose.yml
+
+services:
+  db:
+    image: postgres:18.0-trixie
+    ports:
+      - 5432:5432
+    volumes:
+      - .postgres/data:/var/lib/postgresql/18/docker
+      - .postgres/tablespace:/var/lib/postgresql/tablespace
+      - .postgres/run:/var/run/postgresql
+      - .postgres/csv/buch:/csv:ro
+      - .postgres/sql:/sql:ro
+    environment:
+      TZ: Europe/Berlin
+      PGTZ: Europe/Berlin
+      POSTGRES_PASSWORD: p
+      POSTGRES_HOST_AUTH_METHOD: trust
+    networks: [acme-network]
+    hostname: postgres
+    container_name: postgres
+    healthcheck:
+      test: [CMD, pg_isready, --dbname=postgres, --username=postgres]
+      interval: 5s
+      timeout: 2s
+      start_period: 5s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+        reservations:
+          cpus: "1.0"
+          memory: 512M
+
+networks:
+  acme-network:
+    name: acme-network
