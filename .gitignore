@@ -21,6 +21,7 @@ scripts/dependency-check-report.html
 temp
 tmp
 dependencies.svg
+.extras/compose/postgres/tablespace
 
 # Sensible Daten (Passwort, Token, private Schluessel)
 .extras/compose/buch/.env
